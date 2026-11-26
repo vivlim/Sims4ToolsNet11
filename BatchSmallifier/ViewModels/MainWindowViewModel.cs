@@ -38,6 +38,7 @@ public partial class MainWindowViewModel : ReactiveObject
         this.disposables.Add(System.ObservableExtensions.Subscribe(logMessages
             .Connect()
             .MergeChangeSets(processor.LogMessageCache.Connect())
+            .FilterOnObservable(l => l.Visible)
             .ObserveOn(scheduler)
             .Transform(BuildViewModelFor) // wrap in vms
             .DisposeMany()

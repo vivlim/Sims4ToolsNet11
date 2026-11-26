@@ -39,14 +39,36 @@ public class DirectoryProcessor : UnitProcessor
 
     public async Task ScanDirectoryAsync(DirectoryInfo dir)
     {
+        var start = DateTime.Now;
+        var l = new LogMessage($"Scanning directory {dir}...");
+        this.logMessages.AddOrUpdate(l);
+        using var cts = new CancellationTokenSource();
+        var ct = cts.Token;
+        _ = Task.Run(async () =>
+        {
+            string[] dots = [".", "..", "..."]; // yum
+            int i = 0;
+            while (!ct.IsCancellationRequested)
+            {
+                l.Update($"Scanning directory {dir}{dots[i++ % 3]} (elapsed: {(DateTime.Now - start).TotalSeconds} secs)");
+                await Task.Delay(TimeSpan.FromMilliseconds(333), ct);
+            }
+        });
         try
         {
             // we're gonna block a threadpool thread waiting for the parallel foreach, rather than potentially the ui thread
             await Task.Run(() => this.ScanDirectoryAsyncImpl(dir));
+            cts.Cancel();
+            l.Update($"Finished scanning {dir} in {(DateTime.Now - start).TotalSeconds} secs");
         }
         catch (Exception ex)
         {
-            this.logMessages.AddOrUpdate(new LogMessage($"Exception caught in ScanDirectoryAsync({dir}): {ex}"));
+            cts.Cancel();
+            l.Update($"Exception caught in ScanDirectoryAsync({dir}): {ex}{Environment.NewLine}Duration: {(DateTime.Now - start).TotalSeconds} secs");
+        }
+        finally
+        {
+            cts.Cancel(); // ... just... make sure.... i guess
         }
     }
 
@@ -58,7 +80,28 @@ public class DirectoryProcessor : UnitProcessor
             this.logMessages.AddOrUpdate(new LogMessage($"No matches in {dir}"));
             return;
         }
-        var newUnits = matches.Files.Select(f => new FileProcessor(f.Path)).ToList();
+
+
+        int processed = 0;
+        int total = matches.Files.Count();
+        var l = new LogMessage($"Processing {total} packages");
+        this.logMessages.AddOrUpdate(l);
+
+        using var scts = new CancellationTokenSource();
+        var sct = scts.Token;
+        // refactor this thingus. using it twice already
+        _ = Task.Run(async () =>
+        {
+            string[] dots = [".", "..", "..."]; // yum
+            int i = 0;
+            while (!sct.IsCancellationRequested)
+            {
+                l.Update($"Processed {processed}/{total} packages {dots[i++ % 3]}");
+                await Task.Delay(TimeSpan.FromMilliseconds(333), sct);
+            }
+        });
+
+        var newUnits = matches.Files.Select(f => new FileProcessor(Path.Combine(dir.FullName, f.Path))).ToList();
         // Update the set of units which will also get all their logs hooked up.
         this.Units.AddOrUpdate(newUnits);
 
@@ -68,6 +111,11 @@ public class DirectoryProcessor : UnitProcessor
         var par = Parallel.ForEach(newUnits, new ParallelOptions
         {
             MaxDegreeOfParallelism = Environment.ProcessorCount
-        }, f => f.Process(ct));
+        }, f => {
+            f.Process(ct);
+            Interlocked.Increment(ref processed);
+            });
+
+        l.Update($"Processed {total} packages (failures not counted currently tho. ymmv)");
     }
 }
