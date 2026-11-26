@@ -1,0 +1,28 @@
+﻿<rxuiwpf:ReactiveWindow x:Class="BatchSmallifier.MainWindow"
+    x:TypeArguments="vm:MainWindowViewModel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:rxuiwpf="clr-namespace:ReactiveUI;assembly=ReactiveUI.Wpf"
+        xmlns:vm="clr-namespace:BatchSmallifier.ViewModels"
+        xmlns:local="clr-namespace:BatchSmallifier"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        DataContext="{Binding ViewModel, RelativeSource={RelativeSource Self}}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Button Grid.Row="0" Content="Browse..." Command="{Binding Browse}" />
+        <ListView Grid.Row="1" ItemsSource="{Binding LogMessages}">
+            <ListView.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:LogMessageViewModel}">
+                    <TextBlock Text="{Binding Message}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        
+    </Grid>
+</rxuiwpf:ReactiveWindow>
