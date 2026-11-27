@@ -84,6 +84,38 @@ namespace s4pi.WrapperDealer
 
         static List<KeyValuePair<string, Type>> disabled = new List<KeyValuePair<string, Type>>();
 
+        static bool IsManagedAssembly(string path)
+        {
+            using (FileStream stream = File.OpenRead(path))
+            using (BinaryReader reader = new BinaryReader(stream))
+            {
+                if (stream.Length < 64 || reader.ReadUInt16() != 0x5A4D) return false;
+
+                stream.Position = 0x3c;
+                int peHeaderOffset = reader.ReadInt32();
+                if (peHeaderOffset < 0 || peHeaderOffset > stream.Length - 24) return false;
+
+                stream.Position = peHeaderOffset;
+                if (reader.ReadUInt32() != 0x00004550) return false;
+
+                stream.Position = peHeaderOffset + 20;
+                ushort optionalHeaderSize = reader.ReadUInt16();
+                long optionalHeaderOffset = peHeaderOffset + 24;
+                if (optionalHeaderOffset + optionalHeaderSize > stream.Length) return false;
+
+                stream.Position = optionalHeaderOffset;
+                ushort optionalHeaderMagic = reader.ReadUInt16();
+                int dataDirectoryOffset = optionalHeaderMagic == 0x10b ? 96 : optionalHeaderMagic == 0x20b ? 112 : 0;
+                if (dataDirectoryOffset == 0 || optionalHeaderSize < dataDirectoryOffset + 15 * 8) return false;
+
+                stream.Position = optionalHeaderOffset + (dataDirectoryOffset == 96 ? 92 : 108);
+                if (reader.ReadUInt32() <= 14) return false;
+
+                stream.Position = optionalHeaderOffset + dataDirectoryOffset + 14 * 8;
+                return reader.ReadUInt32() != 0;
+            }
+        }
+
         static WrapperDealer()
         {
             string folder = Path.GetDirectoryName(typeof(WrapperDealer).Assembly.Location);
@@ -92,6 +124,7 @@ namespace s4pi.WrapperDealer
             {
                 try
                 {
+                    if (!IsManagedAssembly(path)) continue;
                     Assembly dotNetDll = Assembly.LoadFile(path);
                     Type[] types = dotNetDll.GetTypes();
                     foreach (Type t in types)

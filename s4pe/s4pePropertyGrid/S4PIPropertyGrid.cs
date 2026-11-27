@@ -863,7 +863,7 @@ namespace S4PIDemoFE
                     return (old & mask) != 0;
                 }
 
-                public override bool IsReadOnly { get { return !owner.GetType().GetProperty(field).CanWrite; } }
+                public override bool IsReadOnly { get { return !owner.GetType().GetProperty(this.field).CanWrite; } }
 
                 public override Type PropertyType { get { return typeof(Boolean); } }
 
@@ -1078,7 +1078,7 @@ namespace S4PIDemoFE
 
         #endregion
 
-        public Array Value { get { return (Array)owner[field].Value; } }
+        public Array Value { get { return (Array)owner[this.field].Value; } }
 
         public class ArrayConverter : ExpandableObjectConverter
         {
@@ -1129,7 +1129,7 @@ namespace S4PIDemoFE
         public IDictionaryCTD(AApiVersionedFields owner, string field, object component) { this.owner = owner; this.field = field; this.component = component; }
         public IDictionaryCTD(IDictionary value) { this.value = value; }
 
-        public IDictionary Value { get { if (value == null) value = (IDictionary)owner[field].Value; return value; } }
+        public IDictionary Value { get { if (value == null) value = (IDictionary)owner[this.field].Value; return value; } }
 
         #region ICustomTypeDescriptor Members
 
@@ -1522,7 +1522,7 @@ namespace S4PIDemoFE
                 List<string> res = new List<string>();
                 string fmt = "[{0:X" + list.Count.ToString("X").Length + "}] {1}";
                 for (int i = 0; i < list.Count; i++)
-                    res.Add(String.Format(fmt, i, field));
+                    res.Add(String.Format(fmt, i, this.field));
                 return res;
             }
         }

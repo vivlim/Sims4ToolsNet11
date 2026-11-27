@@ -8,6 +8,18 @@ This repo contains s4pe and s4pi, tools for working with The Sims 4's package fo
 Copilot was used to modernize the .net project build to sdk style and get everything to multi-target both netfx + net11. I've done this by hand a bunch of times and don't want to burn a bunch of time fiddling with csprojs before I can get to the interesting stuff
 	- As part of this it also centralized date-based assembly version generation
 	- Copilot extended date-based assembly version generation to every project
+	- Copilot restored WPF markup and serialized resource builds in legacy projects
+	- Copilot retargeted ModelViewer and SDK-style multi-targeted its three local RCOL wrapper dependencies
+	- Copilot removed the .NET Framework-incompatible ModelViewer reference from buildAll and replaced StblResource's fixed DLL path with a project reference
+	- Copilot aligned ModelViewer's solution configurations with the SDK project's Any CPU platform and enabled building it in each configuration
+	- Copilot converted s4pe to SDK-style .NET 11 and SDK-style multi-targeted its local WinForms dependency projects
+	- Copilot updated WrapperDealer to skip native DLLs during managed wrapper discovery
+	- Copilot traced the checked-in Squish DLLs to their first repository commit and located related public native source
+	- Copilot checked OpenPDN history and confirmed it includes the Squish bridge and native build projects
+	- Copilot compared the OpenPDN Squish bridge interface with the checked-in wrapper declarations
+	- Copilot removed an unsupported .NET Framework networking configuration section that blocked s4pe startup
+	- Copilot enabled SDK default item globs across converted projects and changed explicit metadata entries to Update
+	- Copilot traced the missing STBL resource handler to its .NET Framework-only project output
 
 
 # Original readme text

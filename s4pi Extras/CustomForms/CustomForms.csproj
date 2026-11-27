@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -10,7 +10,10 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>System.Windows.Forms</RootNamespace>
     <AssemblyName>s4pi.CustomForms</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworks>$(NetFxTargetFramework);$(NetCoreTargetFramework)</TargetFrameworks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
     <FileAlignment>512</FileAlignment>
     <StartupObject>
     </StartupObject>
@@ -61,21 +64,19 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CopyableMessageBox\CopyableMessageBoxInternal.cs">
+    <Compile Update="CopyableMessageBox\CopyableMessageBoxInternal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="CopyableMessageBox\CopyableMessageBoxInternal.designer.cs">
+    <Compile Update="CopyableMessageBox\CopyableMessageBoxInternal.designer.cs">
       <DependentUpon>CopyableMessageBoxInternal.cs</DependentUpon>
     </Compile>
-    <Compile Include="CopyableMessageBox\CopyableMessageBox.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Properties\AssemblyVersion.cs" />
-    <EmbeddedResource Include="CopyableMessageBox\CopyableMessageBoxInternal.resx">
+    <Compile Update="CopyableMessageBox\CopyableMessageBox.cs" />
+    <Compile Update="Properties\AssemblyInfo.cs" />
+    <Compile Update="Properties\AssemblyVersion.cs" />
+    <EmbeddedResource Update="CopyableMessageBox\CopyableMessageBoxInternal.resx">
       <DependentUpon>CopyableMessageBoxInternal.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
@@ -103,8 +104,7 @@
       <Private>False</Private>
     </ProjectReference>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
   </Target>

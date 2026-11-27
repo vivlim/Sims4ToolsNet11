@@ -12,7 +12,6 @@
     <AssemblyName>System.Custom</AssemblyName>
     <TargetFrameworks>$(NetFxTargetFramework);$(NetCoreTargetFramework)</TargetFrameworks>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <EnableDefaultItems>false</EnableDefaultItems>
     <FileAlignment>512</FileAlignment>
     <SignAssembly>false</SignAssembly>
     <AssemblyOriginatorKeyFile>
@@ -70,15 +69,15 @@
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ArgumentLengthException.cs" />
-    <Compile Include="AHandlerList.cs" />
-    <Compile Include="Extensions.cs" />
-    <Compile Include="PortableSettingsProvider.cs" />
-    <Compile Include="SevenBitString.cs" />
-    <Compile Include="Sims3PackCRC.cs" />
-    <Compile Include="FNVHash.cs" />
-    <Compile Include="Properties\AssemblyVersion.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Update="ArgumentLengthException.cs" />
+    <Compile Update="AHandlerList.cs" />
+    <Compile Update="Extensions.cs" />
+    <Compile Update="PortableSettingsProvider.cs" />
+    <Compile Update="SevenBitString.cs" />
+    <Compile Update="Sims3PackCRC.cs" />
+    <Compile Update="FNVHash.cs" />
+    <Compile Update="Properties\AssemblyVersion.cs" />
+    <Compile Update="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="gpl-3.0.txt">

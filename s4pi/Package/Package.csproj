@@ -12,7 +12,6 @@
     <AssemblyName>s4pi.Package</AssemblyName>
     <TargetFrameworks>$(NetFxTargetFramework);$(NetCoreTargetFramework)</TargetFrameworks>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <EnableDefaultItems>false</EnableDefaultItems>
     <FileAlignment>512</FileAlignment>
     <SignAssembly>false</SignAssembly>
     <AssemblyOriginatorKeyFile>
@@ -64,28 +63,28 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Checksums\Adler32.cs" />
-    <Compile Include="Checksums\IChecksum.cs" />
-    <Compile Include="Compression\Deflater.cs" />
-    <Compile Include="Compression\DeflaterConstants.cs" />
-    <Compile Include="Compression\DeflaterEngine.cs" />
-    <Compile Include="Compression\DeflaterHuffman.cs" />
-    <Compile Include="Compression\DeflaterPending.cs" />
-    <Compile Include="Compression\Inflater.cs" />
-    <Compile Include="Compression\InflaterDynHeader.cs" />
-    <Compile Include="Compression\InflaterHuffmanTree.cs" />
-    <Compile Include="Compression\PendingBuffer.cs" />
-    <Compile Include="Compression\Streams\DeflaterOutputStream.cs" />
-    <Compile Include="Compression\Streams\InflaterInputStream.cs" />
-    <Compile Include="Compression\Streams\OutputWindow.cs" />
-    <Compile Include="Compression\Streams\StreamManipulator.cs" />
-    <Compile Include="Properties\AssemblyVersion.cs" />
-    <Compile Include="Compression.cs" />
-    <Compile Include="ResourceIndexEntry.cs" />
-    <Compile Include="Package.cs" />
-    <Compile Include="PackageIndex.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SharpZipException\SharpZipBaseException.cs" />
+    <Compile Update="Checksums\Adler32.cs" />
+    <Compile Update="Checksums\IChecksum.cs" />
+    <Compile Update="Compression\Deflater.cs" />
+    <Compile Update="Compression\DeflaterConstants.cs" />
+    <Compile Update="Compression\DeflaterEngine.cs" />
+    <Compile Update="Compression\DeflaterHuffman.cs" />
+    <Compile Update="Compression\DeflaterPending.cs" />
+    <Compile Update="Compression\Inflater.cs" />
+    <Compile Update="Compression\InflaterDynHeader.cs" />
+    <Compile Update="Compression\InflaterHuffmanTree.cs" />
+    <Compile Update="Compression\PendingBuffer.cs" />
+    <Compile Update="Compression\Streams\DeflaterOutputStream.cs" />
+    <Compile Update="Compression\Streams\InflaterInputStream.cs" />
+    <Compile Update="Compression\Streams\OutputWindow.cs" />
+    <Compile Update="Compression\Streams\StreamManipulator.cs" />
+    <Compile Update="Properties\AssemblyVersion.cs" />
+    <Compile Update="Compression.cs" />
+    <Compile Update="ResourceIndexEntry.cs" />
+    <Compile Update="Package.cs" />
+    <Compile Update="PackageIndex.cs" />
+    <Compile Update="Properties\AssemblyInfo.cs" />
+    <Compile Update="SharpZipException\SharpZipBaseException.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\CS System Classes\CS System Classes.csproj">

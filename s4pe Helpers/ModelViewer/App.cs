@@ -12,6 +12,13 @@ namespace s3piwrappers.ModelViewer
         private static void Main(params String[] args)
         {
             GenericRCOLResource rcol = null;
+
+            if (args.Length == 0)
+            {
+                MessageBox.Show("ModelViewer was started without any parameters, it will now close.");
+                return;
+            }
+            
             using (Stream s = File.OpenRead(args[0]))
             {
                 rcol = new GenericRCOLResource(0, s);
