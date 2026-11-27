@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ProjectGuid>{D496D2B9-1927-46C0-AD40-937D497283E1}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <UseWPF>true</UseWPF>
     <LangVersion>14.0</LangVersion>
