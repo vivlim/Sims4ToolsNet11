@@ -1,0 +1,24 @@
+<Project>
+  <Target Name="GenerateDateAssemblyVersion" BeforeTargets="CoreCompile">
+	<ItemGroup>
+	  <_DateAssemblyVersionSource Include="@(Compile)" Condition="'%(Filename)' == 'AssemblyVersion'" />
+	</ItemGroup>
+	<PropertyGroup>
+	  <_DateAssemblyVersionPrefix>$([System.DateTime]::UtcNow.ToString('yyMM.dd.HHmm'))</_DateAssemblyVersionPrefix>
+	  <Deterministic>false</Deterministic>
+	  <_DateAssemblyVersionOutputPath>$(BaseIntermediateOutputPath)$(Configuration)\$(TargetFramework)</_DateAssemblyVersionOutputPath>
+	  <_DateAssemblyVersionFile>$(_DateAssemblyVersionOutputPath)\AssemblyVersion.g.cs</_DateAssemblyVersionFile>
+	</PropertyGroup>
+	<MakeDir Directories="$(_DateAssemblyVersionOutputPath)" />
+	<ItemGroup>
+	  <_DateAssemblyVersionAttribute Include="System.Reflection.AssemblyVersionAttribute">
+		<_Parameter1>$(_DateAssemblyVersionPrefix).*</_Parameter1>
+	  </_DateAssemblyVersionAttribute>
+	  <Compile Remove="@(_DateAssemblyVersionSource)" />
+	</ItemGroup>
+	<WriteCodeFragment Language="C#" OutputFile="$(_DateAssemblyVersionFile)" AssemblyAttributes="@(_DateAssemblyVersionAttribute)" />
+	<ItemGroup>
+	  <Compile Include="$(_DateAssemblyVersionFile)" />
+	</ItemGroup>
+  </Target>
+</Project>

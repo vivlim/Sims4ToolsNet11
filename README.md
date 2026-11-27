@@ -1,3 +1,21 @@
+This repo contains s4pe and s4pi, tools for working with The Sims 4's package format. Some existing projects have been modified to target .net framework and modern .net runtimes.
+
+
+# AI usage disclosure
+
+**All** usage is declared in readme files, either here or localized in other projects' readmes. There's a copilot-instructions.md file that enforces this, and also I believe it is important to be transparent about this. For what it's worth, my intent is to do anything important or domain-specific myself because I want these tools to behave correctly because I understood what I was building and put as much of my intention in as possible. It's also just a lot more fun to do myself.
+
+Copilot was used to modernize the .net project build to sdk style and get everything to multi-target both netfx + net11. I've done this by hand a bunch of times and don't want to burn a bunch of time fiddling with csprojs before I can get to the interesting stuff
+	- As part of this it also centralized date-based assembly version generation
+	- Copilot extended date-based assembly version generation to every project
+
+
+# Original readme text
+
+The original readme text is preserved below.
+
+---
+
 s4pe, based on the s4pi interface library, is an editing tool for the .package format used with [The Sims 4]. This is an open source project based on [s3pi and s3pe]. Documentation on s3pi ([Sims 3 Package Interface]) can be found [here] (http://s3pi.sourceforge.net/); a lot of this is still relevant. 
 
 
@@ -97,3 +115,4 @@ Without Peter's work on s3pe/s3pi, this project would not exist. His philosophy 
 [The Sims 4]:https://en.wikipedia.org/wiki/The_Sims_4
 [0.4.3]:https://github.com/s4ptacle/Sims4Tools/releases/tag/0.4.3-release
 [0.4.4-beta]:https://github.com/s4ptacle/Sims4Tools/releases/tag/0.4.4-beta
+

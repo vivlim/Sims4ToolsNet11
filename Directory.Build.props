@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+	<NetFxTargetFramework>net48</NetFxTargetFramework>
+	<NetCoreTargetFramework>net11.0-windows</NetCoreTargetFramework>
+  </PropertyGroup>
+</Project>

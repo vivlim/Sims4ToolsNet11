@@ -28,7 +28,12 @@ namespace BatchSmallifier
         public MainWindow()
         {
             InitializeComponent();
-            this.ViewModel = new MainWindowViewModel(CrudeDI.Dependencies.Messages, CrudeDI.Dependencies.DirectoryProcessor, new DispatcherScheduler(this.Dispatcher));
+            this.ViewModel = new MainWindowViewModel(
+                CrudeDI.Dependencies.Messages,
+                CrudeDI.Dependencies.DirectoryProcessor,
+                new SynchronizationContextScheduler(
+                    new System.Windows.Threading.DispatcherSynchronizationContext(this.Dispatcher),
+                    alwaysPost: true));
 
             this.WhenActivated(add =>
             {

@@ -98,7 +98,6 @@
     <Compile Include="s4pePropertyGrid\TGIBlockSelection.Designer.cs">
       <DependentUpon>TGIBlockSelection.cs</DependentUpon>
     </Compile>
-    <Compile Include="Properties\AssemblyVersion.cs" />
     <Compile Include="BrowserWidget\BrowserWidget.cs">
       <SubType>UserControl</SubType>
     </Compile>
