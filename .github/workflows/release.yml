@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '**'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Build solution
+        run: dotnet build sims4tools.sln --configuration Release
+
+      - name: Publish s4pe
+        run: dotnet publish s4pe\s4pe.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts\publish\s4pe
+
+      - name: Publish BatchSmallifier
+        run: dotnet publish BatchSmallifier\BatchSmallifier.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts\publish\batch-smallifier
+
+      - name: Package releases
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME -replace '[^A-Za-z0-9._-]', '-'
+          Compress-Archive -Path 'artifacts\publish\s4pe\*' -DestinationPath "artifacts\s4pe-$tag-win-x64.zip"
+          Compress-Archive -Path 'artifacts\publish\batch-smallifier\*' -DestinationPath "artifacts\batch-smallifier-$tag-win-x64.zip"
+
+      - name: Upload release packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-packages-${{ github.run_id }}
+          path: artifacts/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME -replace '[^A-Za-z0-9._-]', '-'
+          gh release create $env:GITHUB_REF_NAME "artifacts/s4pe-$tag-win-x64.zip" "artifacts/batch-smallifier-$tag-win-x64.zip" --title $env:GITHUB_REF_NAME --generate-notes

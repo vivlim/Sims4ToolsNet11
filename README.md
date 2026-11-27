@@ -32,6 +32,9 @@ IMPORTANT: This repo's s4pe and type wrappers are built targeting .NET 11 and ar
 	- Copilot moved resource-handler project references from WrapperDealer to s4pe and removed redundant solution build-order entries
 - Fixes
 	- Copilot restored COBJ parsing for AuralPropertiesVersion 5 by preserving its two-byte field
+- CI and releases
+	- Copilot added GitHub Actions workflows to build the solution for main pushes and pull requests, upload downloadable s4pe and BatchSmallifier packages, and publish tagged releases
+	- Copilot configured supporting projects to avoid duplicate content files when publishing s4pe
 
 
 # Original readme text
