@@ -19,7 +19,6 @@
  ***************************************************************************/
 using System;
 using System.IO;
-using System.Windows.Forms;
 
 namespace CreateAssemblyVersion
 {
@@ -78,7 +77,6 @@ namespace CreateAssemblyVersion
         static void Usage(string format, params object[] args)
         {
             Console.Error.WriteLine(format, args);
-            MessageBox.Show(String.Format(format, args), "Usage", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

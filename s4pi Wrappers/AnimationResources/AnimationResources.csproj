@@ -1,8 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProductVersion>8.0.30703</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{B33F19DE-F211-4D32-8D03-43024B88F177}</ProjectGuid>
@@ -10,9 +8,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>s4pi.Animation</RootNamespace>
     <AssemblyName>s4pi.AnimationResources</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
+    <TargetFrameworks>$(NetFxTargetFramework);$(NetCoreTargetFramework)</TargetFrameworks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -34,15 +32,20 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
+    <Reference Include="System" Condition="'$(TargetFramework)' == '$(NetFxTargetFramework)'" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ClipEvents.cs" />
-    <Compile Include="ClipResource.cs" />
-    <Compile Include="ClipResourceHandler.cs" />
-    <Compile Include="IkConfiguration.cs" />
-    <Compile Include="IOExt.cs" />
-    <Compile Include="S3CLIP.cs" />
+    <Compile Remove="ClipResourceSims3.cs" />
+    <Compile Remove="TrackMask.cs" />
+    <Compile Remove="S3CLIP\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="ClipEvents.cs" />
+    <Compile Update="ClipResource.cs" />
+    <Compile Update="ClipResourceHandler.cs" />
+    <Compile Update="IkConfiguration.cs" />
+    <Compile Update="IOExt.cs" />
+    <Compile Update="S3CLIP.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
@@ -65,12 +68,4 @@
       <Name>GenericRCOLResource</Name>
     </ProjectReference>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

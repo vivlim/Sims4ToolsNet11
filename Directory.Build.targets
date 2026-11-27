@@ -4,15 +4,14 @@
 	  <_DateAssemblyVersionSource Include="@(Compile)" Condition="'%(Filename)' == 'AssemblyVersion'" />
 	</ItemGroup>
 	<PropertyGroup>
-	  <_DateAssemblyVersionPrefix>$([System.DateTime]::UtcNow.ToString('yyMM.dd.HHmm'))</_DateAssemblyVersionPrefix>
-	  <Deterministic>false</Deterministic>
+	  <_DateAssemblyVersionPrefix>$([System.DateTime]::UtcNow.ToString('yyMM.dd'))</_DateAssemblyVersionPrefix>
 	  <_DateAssemblyVersionOutputPath>$(BaseIntermediateOutputPath)$(Configuration)\$(TargetFramework)</_DateAssemblyVersionOutputPath>
 	  <_DateAssemblyVersionFile>$(_DateAssemblyVersionOutputPath)\AssemblyVersion.g.cs</_DateAssemblyVersionFile>
 	</PropertyGroup>
 	<MakeDir Directories="$(_DateAssemblyVersionOutputPath)" />
 	<ItemGroup>
 	  <_DateAssemblyVersionAttribute Include="System.Reflection.AssemblyVersionAttribute">
-		<_Parameter1>$(_DateAssemblyVersionPrefix).*</_Parameter1>
+		<_Parameter1>$(_DateAssemblyVersionPrefix).0.0</_Parameter1>
 	  </_DateAssemblyVersionAttribute>
 	  <Compile Remove="@(_DateAssemblyVersionSource)" />
 	</ItemGroup>

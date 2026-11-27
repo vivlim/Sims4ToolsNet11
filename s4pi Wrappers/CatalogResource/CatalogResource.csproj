@@ -1,8 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProductVersion>9.0.30729</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{0E257AB5-B560-462B-8B6C-631A90380D9E}</ProjectGuid>
@@ -10,7 +8,6 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>CatalogResource</RootNamespace>
     <AssemblyName>s4pi.CatalogResource</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
@@ -31,7 +28,8 @@
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <TargetFrameworkProfile />
+    <TargetFrameworks>$(NetFxTargetFramework);$(NetCoreTargetFramework)</TargetFrameworks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -58,47 +56,47 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Drawing" />
+    <Reference Include="System" Condition="'$(TargetFramework)' == '$(NetFxTargetFramework)'" />
+    <Reference Include="System.Drawing" Condition="'$(TargetFramework)' == '$(NetFxTargetFramework)'" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="48C28979CatalogResource.cs" />
-    <Compile Include="A8F7B517CatalogResource.cs" />
-    <Compile Include="AbstractCatalogResource.cs" />
-    <Compile Include="Common\CatalogTag.cs" />
-    <Compile Include="Common\CatalogTagList.cs" />
-    <Compile Include="Common\ArrayExtensions.cs" />
-    <Compile Include="Common\ColorList.cs" />
-    <Compile Include="Common\MATDList.cs" />
-    <Compile Include="Common\MODLEntryList.cs" />
-    <Compile Include="Common\ObjectExtensions.cs" />
-    <Compile Include="Common\ReferenceEqualityComparer.cs" />
-    <Compile Include="Common\ThumbnailList.cs" />
-    <Compile Include="ObjectCatalogResource.cs" />
-    <Compile Include="RoofStyleResource.cs" />
-    <Compile Include="CatalogCommon.cs" />
-    <Compile Include="CBLKResource.cs" />
-    <Compile Include="CCOLResource.cs" />
-    <Compile Include="CFENResource.cs" />
-    <Compile Include="CFLRResource.cs" />
-    <Compile Include="CFLTResource.cs" />
-    <Compile Include="CFNDResource.cs" />
-    <Compile Include="CFRZResource.cs" />
-    <Compile Include="CFTRResource.cs" />
-    <Compile Include="COBJResource.cs" />
-    <Compile Include="CPLTResource.cs" />
-    <Compile Include="CRALResource.cs" />
-    <Compile Include="CRPTResource.cs" />
-    <Compile Include="CRTRResource.cs" />
-    <Compile Include="CSPNResource.cs" />
-    <Compile Include="CSTLResource.cs" />
-    <Compile Include="CSTRResource.cs" />
-    <Compile Include="CTPTResource.cs" />
-    <Compile Include="CWALResource.cs" />
-    <Compile Include="STRMResource.cs" />
-    <Compile Include="ObjectDefinitionResource.cs" />
-    <Compile Include="Properties\AssemblyVersion.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Update="48C28979CatalogResource.cs" />
+    <Compile Update="A8F7B517CatalogResource.cs" />
+    <Compile Update="AbstractCatalogResource.cs" />
+    <Compile Update="Common\CatalogTag.cs" />
+    <Compile Update="Common\CatalogTagList.cs" />
+    <Compile Update="Common\ArrayExtensions.cs" />
+    <Compile Update="Common\ColorList.cs" />
+    <Compile Update="Common\MATDList.cs" />
+    <Compile Update="Common\MODLEntryList.cs" />
+    <Compile Update="Common\ObjectExtensions.cs" />
+    <Compile Update="Common\ReferenceEqualityComparer.cs" />
+    <Compile Update="Common\ThumbnailList.cs" />
+    <Compile Update="ObjectCatalogResource.cs" />
+    <Compile Update="RoofStyleResource.cs" />
+    <Compile Update="CatalogCommon.cs" />
+    <Compile Update="CBLKResource.cs" />
+    <Compile Update="CCOLResource.cs" />
+    <Compile Update="CFENResource.cs" />
+    <Compile Update="CFLRResource.cs" />
+    <Compile Update="CFLTResource.cs" />
+    <Compile Update="CFNDResource.cs" />
+    <Compile Update="CFRZResource.cs" />
+    <Compile Update="CFTRResource.cs" />
+    <Compile Update="COBJResource.cs" />
+    <Compile Update="CPLTResource.cs" />
+    <Compile Update="CRALResource.cs" />
+    <Compile Update="CRPTResource.cs" />
+    <Compile Update="CRTRResource.cs" />
+    <Compile Update="CSPNResource.cs" />
+    <Compile Update="CSTLResource.cs" />
+    <Compile Update="CSTRResource.cs" />
+    <Compile Update="CTPTResource.cs" />
+    <Compile Update="CWALResource.cs" />
+    <Compile Update="STRMResource.cs" />
+    <Compile Update="ObjectDefinitionResource.cs" />
+    <Compile Update="Properties\AssemblyVersion.cs" />
+    <Compile Update="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
@@ -131,12 +129,4 @@
       <Name>Interfaces</Name>
     </ProjectReference>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

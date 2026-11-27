@@ -1,11 +1,14 @@
 This repo contains s4pe and s4pi, tools for working with The Sims 4's package format. Some existing projects have been modified to target .net framework and modern .net runtimes.
 
+IMPORTANT: This repo's s4pe and type wrappers are built targeting .NET 11 and are *not* compatible with .NET Framework 4.x s4pe wrappers. Don't mix and match them!
+
 
 # AI usage disclosure
 
 **All** usage is declared in readme files, either here or localized in other projects' readmes. There's a copilot-instructions.md file that enforces this, and also I believe it is important to be transparent about this. For what it's worth, my intent is to do anything important or domain-specific myself because I want these tools to behave correctly because I understood what I was building and put as much of my intention in as possible. It's also just a lot more fun to do myself.
 
-Copilot was used to modernize the .net project build to sdk style and get everything to multi-target both netfx + net11. I've done this by hand a bunch of times and don't want to burn a bunch of time fiddling with csprojs before I can get to the interesting stuff
+- Build authoring stuff
+	- Copilot was used to modernize the .net project build to sdk style and get everything to multi-target both netfx + net11. I've done this by hand a bunch of times and don't want to burn a bunch of time fiddling with csprojs before I can get to the interesting stuff
 	- As part of this it also centralized date-based assembly version generation
 	- Copilot extended date-based assembly version generation to every project
 	- Copilot restored WPF markup and serialized resource builds in legacy projects
@@ -20,6 +23,15 @@ Copilot was used to modernize the .net project build to sdk style and get everyt
 	- Copilot removed an unsupported .NET Framework networking configuration section that blocked s4pe startup
 	- Copilot enabled SDK default item globs across converted projects and changed explicit metadata entries to Update
 	- Copilot traced the missing STBL resource handler to its .NET Framework-only project output
+	- Copilot converted the resource-wrapper projects and s4pi.Resource.Commons to SDK-style net48/net11 multi-targeting
+	- Copilot converted the helper applications and Filetable to SDK-style net48/net11 multi-targeting
+	- Copilot removed modal error dialogs from CreateAssemblyVersion
+	- Copilot configured s4pe to run as x64 on ARM64 Windows so it can load the x64 Squish native bridge
+	- Copilot added a Visual Studio x64 launch profile for s4pe
+	- Copilot wired resource handlers into WrapperDealer's project graph and stabilized their date-based assembly identities
+	- Copilot moved resource-handler project references from WrapperDealer to s4pe and removed redundant solution build-order entries
+- Fixes
+	- Copilot restored COBJ parsing for AuralPropertiesVersion 5 by preserving its two-byte field
 
 
 # Original readme text

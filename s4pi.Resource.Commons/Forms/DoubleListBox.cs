@@ -1,4 +1,4 @@
-﻿/***************************************************************************
+/***************************************************************************
  *  Copyright (C) 2015, 2016 by the Sims 4 Tools development team          *
  *                                                                         *
  *  Contributors:                                                          *
@@ -21,6 +21,7 @@
  ***************************************************************************/
 
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -174,6 +175,7 @@ namespace s4pi.Resource.Commons.Forms
 		/// <summary>
 		/// Gets or sets the index of the selected item of the primary list box.
 		/// </summary>
+		[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 		public int PrimarySelectedIndex
 		{
 			get { return this.primaryListBox.SelectedIndex; }
@@ -191,6 +193,7 @@ namespace s4pi.Resource.Commons.Forms
 		/// <summary>
 		/// Gets or sets the index of the selected item of the secondary list box.
 		/// </summary>
+		[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 		public int SecondarySelectedIndex
 		{
 			get { return this.secondaryListBox.SelectedIndex; }
