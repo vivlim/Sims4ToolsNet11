@@ -24,10 +24,10 @@ jobs:
         run: dotnet build sims4tools.sln --configuration Release
 
       - name: Publish s4pe
-        run: dotnet publish s4pe\s4pe.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts\publish\s4pe
+        run: dotnet publish s4pe\s4pe.csproj --configuration Release --runtime win-x64 --self-contained false --output artifacts\publish\s4pe
 
       - name: Publish BatchSmallifier
-        run: dotnet publish BatchSmallifier\BatchSmallifier.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts\publish\batch-smallifier
+        run: dotnet publish BatchSmallifier\BatchSmallifier.csproj --configuration Release --runtime win-x64 --self-contained false --output artifacts\publish\batch-smallifier
 
       - name: Package releases
         shell: pwsh
@@ -36,11 +36,19 @@ jobs:
           Compress-Archive -Path 'artifacts\publish\s4pe\*' -DestinationPath "artifacts\s4pe-$tag-win-x64.zip"
           Compress-Archive -Path 'artifacts\publish\batch-smallifier\*' -DestinationPath "artifacts\batch-smallifier-$tag-win-x64.zip"
 
-      - name: Upload release packages
+      - name: Upload s4pe release package
         uses: actions/upload-artifact@v4
         with:
-          name: release-packages-${{ github.run_id }}
-          path: artifacts/*.zip
+          name: s4pe-${{ github.ref_name }}-win-x64
+          path: artifacts/s4pe-*-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload BatchSmallifier release package
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch-smallifier-${{ github.ref_name }}-win-x64
+          path: artifacts/batch-smallifier-*-win-x64.zip
           if-no-files-found: error
           retention-days: 14
 

@@ -2,6 +2,12 @@ This repo contains s4pe and s4pi, tools for working with The Sims 4's package fo
 
 IMPORTANT: This repo's s4pe and type wrappers are built targeting .NET 11 and are *not* compatible with .NET Framework 4.x s4pe wrappers. Don't mix and match them!
 
+You need to have the .net 11 desktop runtime installed to run the apps built in this repo. You can get it here: https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-desktop-11.0.0-windows-x64-installer
+
+# BatchSmallifier
+
+A wip tool that scans a folder's packages and reports which ones have big textures in them.
+
 
 # AI usage disclosure
 
@@ -35,6 +41,8 @@ IMPORTANT: This repo's s4pe and type wrappers are built targeting .NET 11 and ar
 - CI and releases
 	- Copilot added GitHub Actions workflows to build the solution for main pushes and pull requests, upload downloadable s4pe and BatchSmallifier packages, and publish tagged releases
 	- Copilot configured supporting projects to avoid duplicate content files when publishing s4pe
+	- Copilot measured localized .NET runtime resource DLLs in extracted app packages
+	- Copilot configured CI and tagged release packages to require the installed .NET Desktop Runtime
 
 
 # Original readme text
