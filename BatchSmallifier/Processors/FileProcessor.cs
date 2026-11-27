@@ -95,7 +95,7 @@ public class FileProcessor : UnitProcessor
     /// <returns>The created log message.</returns>
     private LogMessage Log(string msg)
     {
-        var m = new LogMessage(msg);
+        var m = new FileLogMessage(msg, this.filePath);
         this.logMessages.AddOrUpdate(m);
         return m;
     }

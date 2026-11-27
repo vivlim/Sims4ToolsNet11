@@ -38,6 +38,8 @@ A wip tool that scans a folder's packages and reports which ones have big textur
 	- Copilot moved resource-handler project references from WrapperDealer to s4pe and removed redundant solution build-order entries
 - Fixes
 	- Copilot restored COBJ parsing for AuralPropertiesVersion 5 by preserving its two-byte field
+	- Copilot added ReactiveUI two-way selected-item binding for the BatchSmallifier dimension ComboBox
+	- Copilot reviewed the BatchSmallifier selected-dimensions flow and recommended passing scan-specific options to the processor
 - CI and releases
 	- Copilot added GitHub Actions workflows to build the solution for main pushes and pull requests, upload downloadable s4pe and BatchSmallifier packages, and publish tagged releases
 	- Copilot configured supporting projects to avoid duplicate content files when publishing s4pe

@@ -11,18 +11,42 @@
         Title="MainWindow" Height="450" Width="800"
         DataContext="{Binding ViewModel, RelativeSource={RelativeSource Self}}">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="0" Content="Browse..." Command="{Binding Browse}" />
-        <ListView Grid.Row="1" ItemsSource="{Binding LogMessages}">
-            <ListView.ItemTemplate>
+        <Label Content="Texture size threshold" Grid.Row="0" Grid.Column="0"/>
+        <ComboBox x:Name="DimensionSelectionComboBox" Grid.Row="0" Grid.Column="1">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Grid.Row="1" Content="Browse..." Command="{Binding Browse}" Margin="4,4,4,4" Grid.ColumnSpan="2" />
+        <ListView Grid.Row="2" ItemsSource="{Binding LogMessages}" Margin="4,4,4,4" Grid.ColumnSpan="2">
+            <ListView.Resources>
+                <DataTemplate DataType="{x:Type vm:FileLogMessageViewModel}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Message}" />
+                        <Button Grid.Column="1" Command="{Binding ShowInExplorer}" Content="Show in explorer" />
+                    </Grid>
+                </DataTemplate>
                 <DataTemplate DataType="{x:Type vm:LogMessageViewModel}">
                     <TextBlock Text="{Binding Message}" />
                 </DataTemplate>
-            </ListView.ItemTemplate>
+            </ListView.Resources>
         </ListView>
-        
+
+
     </Grid>
 </rxuiwpf:ReactiveWindow>

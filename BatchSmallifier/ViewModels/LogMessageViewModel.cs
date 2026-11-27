@@ -14,7 +14,7 @@ namespace BatchSmallifier.ViewModels;
 
 public class LogMessageViewModel : ReactiveObject, IDisposable
 {
-    private readonly DisposableBag disposables = new();
+    protected readonly DisposableBag disposables = new();
     private readonly ObservableAsPropertyHelper<string> message;
     private readonly LogMessage model;
     public string Message => this.message.Value;

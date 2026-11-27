@@ -29,6 +29,17 @@ public partial class MainWindowViewModel : ReactiveObject
 
     public ReadOnlyObservableCollection<LogMessageViewModel> LogMessages { get; private init; }
 
+    public ObservableCollection<DimensionSelection> DimensionSelections { get; } = [
+        new(4096,4096),
+        new(2048,2048),
+        new(1024,1024),
+        ];
+
+    [Reactive]
+    public partial DimensionSelection? SelectedDimensions { get; set; }
+
+    private IObservable<DimensionSelection?> selectedDimensionsObservable;
+
 
     public Interaction<RxVoid, string?> PickFile { get; } = new();
     public ReactiveCommand<RxVoid, RxVoid> Browse { get; }
@@ -45,9 +56,11 @@ public partial class MainWindowViewModel : ReactiveObject
             .Bind(out ReadOnlyObservableCollection<LogMessageViewModel> collection)));
         this.LogMessages = collection;
         this.processor = processor;
+        this.SelectedDimensions = this.DimensionSelections[0];
 
         this.Browse = ReactiveCommand.CreateFromTask(this.HandleBrowseAsync);
         this.disposables.Add(this.Browse);
+        this.selectedDimensionsObservable = this.WhenChanged(vm => vm.SelectedDimensions);
     }
 
     private async Task HandleBrowseAsync()
@@ -75,7 +88,12 @@ public partial class MainWindowViewModel : ReactiveObject
 
     private LogMessageViewModel BuildViewModelFor(LogMessage lm)
     {
-        return new LogMessageViewModel(lm, this.scheduler);
+        return lm switch
+        {
+            FileLogMessage flm => new FileLogMessageViewModel(flm, this.scheduler),
+            LogMessage l => new LogMessageViewModel(l, this.scheduler),
+            _ => throw new InvalidOperationException()
+        };
     }
 
 }

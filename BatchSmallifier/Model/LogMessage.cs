@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BatchSmallifier.Model;
 
-public class LogMessage : ReactiveObject
+public class LogMessage
 {
     private readonly BehaviorSubject<string> message;
     public IObservable<string> Message => this.message;

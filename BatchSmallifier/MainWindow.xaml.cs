@@ -37,6 +37,15 @@ namespace BatchSmallifier
 
             this.WhenActivated(add =>
             {
+                add(this.OneWayBind(
+                    this.ViewModel,
+                    viewModel => viewModel.DimensionSelections,
+                    view => view.DimensionSelectionComboBox.ItemsSource));
+                add(this.Bind(
+                    this.ViewModel,
+                    viewModel => viewModel.SelectedDimensions,
+                    view => view.DimensionSelectionComboBox.SelectedItem));
+
                 // Hook up pick file handler.
                 add(this.ViewModel.PickFile.RegisterHandler(this.PickDirectoryHandler));
             });
